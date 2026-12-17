@@ -3,7 +3,7 @@ from products.views import ProductCreateView, ProductListView
 
 
 urlpatterns = [
-    path('v1/create', ProductCreateView.as_view()),
-    path('v1/list', ProductListView.as_view()),
+    path('create', ProductCreateView.as_view()),
+    path('list', ProductListView.as_view()),
 
 ]

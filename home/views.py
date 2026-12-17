@@ -1,29 +1,26 @@
-from django.shortcuts import render
-from rest_framework.permissions import AllowAny
+from home.serializer import HomeProductSerializer, HomeCategorySerializer
+from home.servises import get_category, get_products_by_category, search_products
+from rest_framework import status
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from home.servises import lst_category, lst_category_product, search_item
-from products.models import Category
 
-
-class CategoryListView(APIView):
-    permission_classes = [AllowAny]
+class CategoryList(APIView):
     def get(self, request):
-        categories = Category.objects.all()
-        category_list = lst_category(categories)
-        return Response(category_list)
+        category = get_category()
+        serializer = HomeCategorySerializer(category, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
 
-class CategotyProductListView(APIView):
-    permission_classes = [AllowAny]
+class ProductInCategory(APIView):
+    def get(self, request, category_id):
+        category = get_products_by_category(category_id=category_id)
+        serializer = HomeProductSerializer(category, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+class SearchProducts(APIView):
     def get(self, request):
-        categories = Category.objects.all()
-        category_products = lst_category_product(categories)
-        category_list_product = lst_category_product(category_products)
-        return Response(category_list_product)
-
-
-class SearchProductView(APIView):
-    permission_classes = [AllowAny]
-    def get(self, request):
-        search_items = search_item
-        return Response(search_items)
+        product_name = request.query_params.get('product_name')
+        if not product_name:
+            return Response({"error": "product not found"}, status=status.HTTP_400_BAD_REQUEST)
+        products = search_products(product_name)
+        serializer = HomeProductSerializer(products, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)

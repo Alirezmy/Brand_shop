@@ -3,6 +3,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from cart.services import add_to_cart, get_active_cart
 from rest_framework import status
+from django.http import HttpResponse
 
 
 class AddToCartView(APIView):
@@ -16,4 +17,5 @@ class AddToCartView(APIView):
 
 class GetCartItemsView(APIView):
     def get(self, request, *args, **kwargs):
-        cart = get_active_cart(request.user)
+        cart = get_active_cart(user=request.user)
+        return HttpResponse(cart, status=status.HTTP_200_OK)

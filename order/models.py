@@ -27,6 +27,7 @@ class Order(BaseModel):
         FAILED = 'FLD', _('Failed')
 
     user = models.ForeignKey(to='users.User', on_delete=models.PROTECT)
+    cart = models.ForeignKey(to="cart.Cart", on_delete=models.PROTECT, null=True, blank=True)
     total_price = models.DecimalField(decimal_places=5, max_digits=10)
     status = models.CharField(max_length=3, choices=Status, default=Status.PENDING)
 
@@ -54,3 +55,4 @@ class OrderItem(BaseModel):
 class Payment(BaseModel):
     order = models.ForeignKey(to=Order, on_delete=models.CASCADE)
     amount = models.DecimalField(decimal_places=5, max_digits=10)
+    status = models.CharField(max_length=3, choices=Status.choices, default=Status.PENDING)

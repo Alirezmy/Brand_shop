@@ -15,7 +15,7 @@ def get_payment(payment_id):
 def decrease_product_count(Cart):
     cart_items = CartItem.objects.filter(cart=Cart)
     for cart_item in cart_items:
-        product = Product.objects.select_for_update().get(cart_item.product)
+        product = Product.objects.select_for_update().get(id=cart_item.product.id)
         product.count -= cart_item.quantity
         product.save()
 
@@ -28,7 +28,7 @@ def create_checkout(user):
     if not cart_items.exists():
         raise
     total_price = sum(
-        item.get_total_price()
+        item.get_item_price()
         for item in cart_items
     )
     order = Order.objects.create(
@@ -74,9 +74,6 @@ def payment_succeed(payment_id):
 def payment_failed(payment_id):
     payment = get_payment(payment_id)
     with transaction.atomic():
-        payment.status = Status.FAILED
-        payment.save(update_fields=['status'])
-
         payment.status = Status.FAILED
         payment.save(update_fields=['status'])
 

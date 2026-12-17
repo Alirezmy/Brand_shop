@@ -1,19 +1,16 @@
 from products.models import Product, Category
 
-def lst_category(request):
-    categories = list(Category.objects.all())
-    return categories
+def get_category():
+    category_items = []
+    categorys = Category.objects.all()
+    for category in categorys:
+        category_items.append({"id": category.id, "name": category.name})
+    return category_items
 
-def lst_category_product(category_id):
-    products = category_id.products.all()
+def get_products_by_category(category_id):
+    category = Product.objects.filter(category_id=category_id)
+    return category
+
+def search_products(product_name):
+    products = Product.objects.filter(name__icontains=product_name)
     return products
-
-def search_item(request):
-    search = request.GET.get('search')
-    if search:
-        products = Product.objects.filter(title__icontains=search)
-        return products
-    else:
-        products = Product.objects.all()
-        return products
-

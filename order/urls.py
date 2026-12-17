@@ -1,9 +1,9 @@
 from django.urls import path
-from order.views import CreateCheckoutApiView, PaymentFailedApiView, PaymentSuccceedApiView
+from order.views import CheckOut, PaymentFailed, PaymentSucceed
 
 urlpatterns = [
-    path('order/chek', CreateCheckoutApiView.as_view()),
-    path('order/failed', PaymentFailedApiView.as_view()),
-    path('order/succeed', PaymentSuccceedApiView.as_view()),
+    path('chek/', CheckOut.as_view()),
+    path('failed/<int:payment_id>/', PaymentFailed.as_view()),
+    path('succeed/<int:payment_id>/', PaymentSucceed.as_view()),
 
 ]
